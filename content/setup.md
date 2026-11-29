@@ -92,6 +92,46 @@ Scans your project, detects your tech stack, and installs the best matching AI a
 npx autoskills
 ```
 
+### Find Knowledge
+
+*Where to find human knowledge — and keep it when the lights go out.*
+
+**Offline-first:**
+
+- **[Project NOMAD](https://www.projectnomad.us)** — free, open-source offline knowledge server: Wikipedia, offline maps, and Khan Academy installed on a machine you already own, plus optional AI that runs entirely on your hardware (Ollama, no cloud). Two-command install, serves the whole network, keeps working without internet. A candidate for the old Windows PC — community builds run on exactly that kind of repurposed hardware.
+- **[Kiwix](https://www.kiwix.org/)** — the engine inside NOMAD, standalone. All of Wikipedia on a laptop or phone, readable with zero connectivity.
+- **[Internet-in-a-Box](https://internet-in-a-box.org/)** — the Raspberry Pi version, for when NOMAD is more machine than you need.
+
+**The grid-down kit:**
+
+*What to load onto your drives while the internet still exists.*
+
+- **[Medical Wikipedia](https://library.kiwix.org/#lang=eng) (Kiwix ZIM)** — all of medicine in one file. Pair with *[Where There Is No Doctor](https://hesperian.org/)*, the free village-medicine classic that assumes the hospital is gone.
+- **[iFixit](https://www.ifixit.com/)** — repair guides for nearly everything; Kiwix carries it as an offline ZIM. Fix it yourself when nobody is coming to fix it for you.
+- **[US Army survival manuals](https://armypubs.army.mil/)** — FM 3-05.70 and friends, public domain, admirably matter-of-fact about eating things you'd rather not.
+- **[Organic Maps](https://organicmaps.app/)** / **[OsmAnd](https://osmand.net/)** — offline OpenStreetMap apps for the phone. Grab your region's tiles now; GPS keeps working long after the internet doesn't.
+- **[Meshtastic](https://meshtastic.org/)** — LoRa mesh radios (~$30) that send texts across kilometers with no cell towers, no internet, no subscription. The network you build yourself.
+- **[Ollama](https://ollama.com/)** — local LLMs on your own hardware. A search engine that doesn't know the internet is gone.
+- **[Calibre](https://calibre-ebook.com/)** — manage the ebook hoard, converted to open formats that outlive any single company.
+- **[KeePassXC](https://keepassxc.org/)** — offline password vault. You'll still need your passwords; you just won't need the cloud.
+- **M-Disc / archival media** — ordinary SSDs and HDDs quietly rot; M-Disc is rated for centuries. Keep a 3-2-1 backup, with one copy on a drive that never touches the network. Full English Wikipedia is ~100 GB with images, ~10 GB text-only — smaller than a Steam library.
+- ***The Knowledge: How to Rebuild Our World from Scratch*** — Lewis Dartnell's book on rebooting civilization. Buy it on paper; it works after the EMP.
+- **A hand-crank or solar radio, and a solar charger** — the original offline devices. The sun is the most reliable utility.
+
+**Free books & archives:**
+
+- **[Project Gutenberg](https://www.gutenberg.org/)** — 75,000+ public-domain ebooks. The library that can't be shut down.
+- **[Standard Ebooks](https://standardebooks.org/)** — Gutenberg, but lovingly proofread, typeset, and given proper covers.
+- **[Libby](https://libbyapp.com/)** — every ebook and audiobook your local library owns, free with a library card.
+- **[Internet Archive](https://archive.org/) / [Wayback Machine](https://web.archive.org/)** — the internet's memory. When a page dies, it usually lives here.
+
+**Research & papers:**
+
+- **[Semantic Scholar](https://www.semanticscholar.org/)** — free, AI-powered search over 200M+ scientific papers, from the Allen Institute for AI.
+- **[Connected Papers](https://www.connectedpapers.com/)** — visual graphs of similar academic papers. The best way to wander into a new field.
+- **[arXiv](https://arxiv.org/)** — physics, math, and CS preprints. Where research lands before the journals get it.
+- **[Zotero](https://zotero.org/)** — free, open-source research organizer. Collect, tag, and cite without handing your data to Elsevier.
+
 ### Content Creation
 
 - **Video Editing:** Adobe Premiere Pro, Descript, OBS Studio
