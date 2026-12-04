@@ -66,3 +66,7 @@ Elmore Leonard: "Leave out the part that readers tend to skip." But which part i
 ## The Famous Five Ws and H
 
 Who becomes Character. What becomes Action. Where becomes Setting. When becomes Chronology. Why becomes Cause or Motive. How becomes Process.
+
+## Resources
+
+- [REA for SEO by Treg](https://treg.to/rea-seo): Give an AI agent a domain to research its search traffic over time, backlinks, and mentions in AI answers. Useful for figuring out which pages and topics are driving a competitor’s visibility.
