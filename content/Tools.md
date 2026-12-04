@@ -70,3 +70,4 @@ Who becomes Character. What becomes Action. Where becomes Setting. When becomes 
 ## Resources
 
 - [REA for SEO by Treg](https://treg.to/rea-seo): Give an AI agent a domain to research its search traffic over time, backlinks, and mentions in AI answers. Useful for figuring out which pages and topics are driving a competitor’s visibility.
+- [REA: Reverse Engineer Anything](https://github.com/morluto/rea): An open-source toolkit for studying how software behaves, from applications to compiled binaries. Useful for authorized software research and compatibility work.
