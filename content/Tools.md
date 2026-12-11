@@ -71,4 +71,5 @@ Who becomes Character. What becomes Action. Where becomes Setting. When becomes 
 
 - [REA for SEO by Treg](https://treg.to/rea-seo): Give an AI agent a domain to research its search traffic over time, backlinks, and mentions in AI answers. Useful for figuring out which pages and topics are driving a competitor’s visibility.
 - [REA: Reverse Engineer Anything](https://github.com/morluto/rea): An open-source toolkit for studying how software behaves, from applications to compiled binaries. Useful for authorized software research and compatibility work.
+- [REA Video](https://github.com/JuneYaooo/rea-video): Break down a reference video shot by shot and export an editable VIDEO.md plan covering cuts, captions, and motion.
 - [Free Social API by Monid](https://freeapi.so/): Search public posts and videos on Reddit, TikTok, and YouTube from one API. Useful for finding common questions, comparing content hooks, and collecting examples for AI research. The free tier has hourly and daily limits.
