@@ -73,3 +73,15 @@ Who becomes Character. What becomes Action. Where becomes Setting. When becomes 
 - [REA: Reverse Engineer Anything](https://github.com/morluto/rea): An open-source toolkit for studying how software behaves, from applications to compiled binaries. Useful for authorized software research and compatibility work.
 - [REA Video](https://github.com/JuneYaooo/rea-video): Break down a reference video shot by shot and export an editable VIDEO.md plan covering cuts, captions, and motion.
 - [Free Social API by Monid](https://freeapi.so/): Search public posts and videos on Reddit, TikTok, and YouTube from one API. Useful for finding common questions, comparing content hooks, and collecting examples for AI research. The free tier has hourly and daily limits.
+
+### OpenAEO by Jam
+
+[OpenAEO](https://github.com/wespreadjam/openaeo) is a free, MIT-licensed toolkit for answer engine optimization (AEO). It helps you see where AI assistants mention, cite, or recommend your product, and which sources show up when they recommend a competitor instead.
+
+**Quick start**
+
+1. Read the [official setup instructions](https://github.com/wespreadjam/openaeo#install-claude-code). In Claude Code, add the `wespreadjam/openaeo` marketplace and install the `openaeo@jam` plugin. If you use another coding agent, the repo also documents a setup using `skills/openaeo/SKILL.md`.
+2. Ask it to audit your domain. Start with questions a buyer would ask without already knowing your product. For example: “What’s a good browser-based tool for making device mockups?”
+3. Open `aeo/report.md` for the prioritized fixes. Check the sources behind important findings, then rerun the same questions after making changes to see what moved.
+
+You can also use the [playbooks](https://github.com/wespreadjam/openaeo/tree/main/knowledge/playbooks) without installing anything. Treat the results as a snapshot, not a promise of a #1 ranking. [Original post by Jam](https://x.com/spreadjam/status/2133683661899960731).
