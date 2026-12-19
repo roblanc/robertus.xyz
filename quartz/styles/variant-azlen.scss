@@ -506,7 +506,8 @@ a.internal.tag-link {
 #note-stack {
   --note-pane-width: min(39rem, calc(100vw - 3rem));
   --note-spine-width: 3rem;
-  --note-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --note-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --note-speed: 380ms;
 }
 #note-stack.has-notes {
   position: fixed;
@@ -517,10 +518,11 @@ a.internal.tag-link {
   overflow-x: auto;
   overflow-y: hidden;
   overscroll-behavior-x: contain;
-  scrollbar-width: thin;
+  scrollbar-width: none;
   /* Only the panes catch clicks; the page stays usable beside them. */
   pointer-events: none;
 }
+#note-stack.has-notes::-webkit-scrollbar { display: none; }
 
 .note-pane {
   position: relative;
@@ -534,12 +536,17 @@ a.internal.tag-link {
   border-left: 1px solid var(--lightgray);
   box-shadow: -10px 0 30px #00000018;
   pointer-events: auto;
-  transition: flex-basis 300ms var(--note-ease);
-  animation: note-enter 340ms var(--note-ease) both;
+  transition:
+    flex-basis var(--note-speed) var(--note-ease),
+    opacity var(--note-speed) var(--note-ease);
+  /* A new pane grows from the right edge while the previous one folds. */
+  animation: note-enter var(--note-speed) var(--note-ease) both;
 }
 /* Pin the stack to the right edge without hiding overflow on the left. */
 .note-pane:first-child { margin-left: auto; }
 .note-pane[data-shown] { animation: none; }
+.note-pane.is-collapsed { flex-basis: var(--note-spine-width); }
+.note-pane.is-leaving { flex-basis: 0; opacity: 0; pointer-events: none; animation: none; }
 
 .note-pane-heading {
   flex: none;
@@ -547,69 +554,107 @@ a.internal.tag-link {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  /* Fixed width: folding clips the pane instead of reflowing it. */
+  width: calc(var(--note-pane-width) - 1px);
+  box-sizing: border-box;
   min-height: 3.75rem;
   padding: 0.75rem 1.25rem;
   border-bottom: 1px solid var(--lightgray);
   font: 0.75rem var(--codeFont);
   color: var(--darkgray);
 }
+.note-pane-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: opacity 200ms ease;
+}
+.note-pane:not(.is-loaded) .note-pane-title { opacity: 0.5; }
 
-.note-pane-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .note-pane-close, .note-pane-restore {
   color: var(--dark);
   background: transparent;
   border: 0;
   cursor: pointer;
 }
-.note-pane-close { font: 1.7rem/1 sans-serif; padding: 0.2rem 0.45rem; }
+.note-pane-close { flex: none; font: 1.7rem/1 sans-serif; padding: 0.2rem 0.45rem; }
 .note-pane-close:focus-visible, .note-pane-restore:focus-visible {
   outline: 2px solid var(--secondary);
   outline-offset: 2px;
 }
+
 .note-pane-content {
   flex: 1 1 auto;
-  /* Fixed width: a folding pane clips its text instead of reflowing it. */
   width: calc(var(--note-pane-width) - 1px);
   box-sizing: border-box;
   overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: none;
+  contain: content;
   padding: 2rem clamp(1.5rem, 4vw, 3.5rem) 5rem;
 }
+.note-pane-content::-webkit-scrollbar { display: none; }
 .note-pane-content > h1 { font-size: 2rem; line-height: 1.15; margin: 0 0 2rem; }
+.note-pane-content > :not(h1) { animation: note-fade 260ms ease both; }
+.note-pane:not(.is-loaded) .note-pane-content > h1::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 2px;
+  margin-top: 1.25rem;
+  background: var(--secondary);
+  animation: note-pulse 800ms ease-in-out infinite alternate;
+}
 .note-pane-content img { max-width: 100%; height: auto; }
 .note-pane-content .backlinks { margin-top: 3rem; }
 .note-pane-content .backlinks h3 { font: 0.75rem var(--codeFont); text-transform: uppercase; }
+.note-pane-error { font-family: var(--bodyFont); }
 
+/* The spine fades over a folded pane and away from an opening one. */
+.note-pane-spine {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 1rem 0;
+  box-sizing: border-box;
+  background: var(--light);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 160ms ease, visibility 0s linear 160ms;
+}
+.note-pane.is-collapsed .note-pane-spine {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 220ms ease 120ms, visibility 0s;
+}
+.note-pane-spine:hover {
+  background: linear-gradient(var(--highlight), var(--highlight)), var(--light);
+}
 .note-pane-restore {
-  display: none;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
   writing-mode: vertical-rl;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   text-align: start;
-  padding: 0.5rem;
+  padding: 0.5rem 0;
   font: 0.8rem var(--codeFont);
 }
-.note-pane.is-collapsed { flex-basis: var(--note-spine-width); }
-.note-pane.is-collapsed .note-pane-heading {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  flex-direction: column;
-  justify-content: flex-start;
-  gap: 0.25rem;
-  padding: 1rem 0;
-  border: 0;
-  background: var(--light);
-}
-.note-pane.is-collapsed .note-pane-title { display: none; }
-.note-pane.is-collapsed .note-pane-close { order: -1; }
-.note-pane.is-collapsed .note-pane-restore { display: block; flex: 1; width: 100%; }
-.note-pane.is-collapsed:hover .note-pane-heading { background: var(--highlight); }
-.note-pane-error .note-pane-content { font-family: var(--bodyFont); }
 
-@keyframes note-enter { from { transform: translateX(100%); } to { transform: none; } }
-@media (prefers-reduced-motion: reduce) { .note-pane { animation: none; transition: none; } }
+a[data-pane-opened] .popover { display: none !important; }
+
+@keyframes note-enter { from { flex-basis: 0; } }
+@keyframes note-fade { from { opacity: 0; } }
+@keyframes note-pulse { from { opacity: 0.25; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .note-pane, .note-pane-spine, .note-pane-content > * { animation: none; transition: none; }
+}
 @media all and ($mobile) {
   #note-stack { --note-pane-width: calc(100vw - 2rem); --note-spine-width: 2rem; }
   .note-pane-content { padding: 1.5rem 1.25rem 4rem; }
