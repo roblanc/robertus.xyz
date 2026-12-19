@@ -85,3 +85,15 @@ Who becomes Character. What becomes Action. Where becomes Setting. When becomes 
 3. Open `aeo/report.md` for the prioritized fixes. Check the sources behind important findings, then rerun the same questions after making changes to see what moved.
 
 You can also use the [playbooks](https://github.com/wespreadjam/openaeo/tree/main/knowledge/playbooks) without installing anything. Treat the results as a snapshot, not a promise of a #1 ranking. [Original post by Jam](https://x.com/spreadjam/status/2133683661899960731).
+
+### /doctor prompt-audit for Claude Code
+
+`/doctor prompt-audit` is a built-in Claude Code command that checks your instruction files for rules that no longer help. It flags instructions written for older models, references to files or commands that no longer exist, and files that contradict each other. It covers `CLAUDE.md`, `CLAUDE.local.md` and `AGENTS.md`, plus the rules, skills, commands, subagents and output styles in `.claude/` and `~/.claude/`.
+
+**Quick start**
+
+1. Check your version with `claude --version`. You need v2.1.283 or later; run `claude update` if you are older.
+2. In a session, run `/doctor prompt-audit`. To check one file or folder, pass its path, for example `/doctor prompt-audit ~/.claude`.
+3. Read the report. Nothing in your files changes until you ask Claude to apply the proposed edits.
+
+Run it after every model upgrade. Lines like ALL CAPS emphasis, "keep going, don't be lazy" or a description of your folder layout were workarounds for older models and now mostly add noise. To test a rule, remove it, rerun a few tasks that failed before it existed, and delete it if nothing breaks. Rules that must never bend belong in hooks or permission settings, not in a text file. [Official docs](https://code.claude.com/docs/en/memory#audit-your-instruction-files).
