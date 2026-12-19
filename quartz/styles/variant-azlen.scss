@@ -501,30 +501,45 @@ a.internal.tag-link {
 .preview-theme:hover { color: var(--secondary); }
 .preview-theme:focus-visible { outline: 2px solid var(--secondary); outline-offset: 3px; }
 
-/* Linked notes open in a sliding trail; the page beneath keeps its place. */
+/* Linked notes open as stacked panes on the right (Matuschak-style).
+   Older notes fold into spines; the page beneath keeps its place. */
+#note-stack {
+  --note-pane-width: min(39rem, calc(100vw - 3rem));
+  --note-spine-width: 3rem;
+  --note-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
 #note-stack.has-notes {
   position: fixed;
   z-index: 100;
-  inset: 0 0 0 auto;
+  inset: 0;
   display: flex;
   align-items: stretch;
-  max-width: 100vw;
   overflow-x: auto;
+  overflow-y: hidden;
   overscroll-behavior-x: contain;
   scrollbar-width: thin;
+  /* Only the panes catch clicks; the page stays usable beside them. */
+  pointer-events: none;
 }
 
 .note-pane {
-  flex: 0 0 min(39rem, calc(100vw - 3rem));
+  position: relative;
+  flex: 0 0 var(--note-pane-width);
   min-width: 0;
   height: 100dvh;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   background: var(--light);
   border-left: 1px solid var(--lightgray);
   box-shadow: -10px 0 30px #00000018;
-  animation: note-enter 260ms ease-out both;
+  pointer-events: auto;
+  transition: flex-basis 300ms var(--note-ease);
+  animation: note-enter 340ms var(--note-ease) both;
 }
+/* Pin the stack to the right edge without hiding overflow on the left. */
+.note-pane:first-child { margin-left: auto; }
+.note-pane[data-shown] { animation: none; }
 
 .note-pane-heading {
   flex: none;
@@ -552,6 +567,10 @@ a.internal.tag-link {
   outline-offset: 2px;
 }
 .note-pane-content {
+  flex: 1 1 auto;
+  /* Fixed width: a folding pane clips its text instead of reflowing it. */
+  width: calc(var(--note-pane-width) - 1px);
+  box-sizing: border-box;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 2rem clamp(1.5rem, 4vw, 3.5rem) 5rem;
@@ -560,30 +579,39 @@ a.internal.tag-link {
 .note-pane-content img { max-width: 100%; height: auto; }
 .note-pane-content .backlinks { margin-top: 3rem; }
 .note-pane-content .backlinks h3 { font: 0.75rem var(--codeFont); text-transform: uppercase; }
-.note-pane.is-collapsed { flex-basis: 3rem; }
-.note-pane.is-collapsed .note-pane-heading {
-  height: 100%;
-  flex-direction: column;
-  justify-content: flex-start;
-  padding: 1rem 0.3rem;
-  border: 0;
-}
-.note-pane.is-collapsed .note-pane-close { order: -1; }
+
 .note-pane-restore {
+  display: none;
   writing-mode: vertical-rl;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  max-height: 70vh;
+  text-align: start;
   padding: 0.5rem;
   font: 0.8rem var(--codeFont);
 }
-.note-pane-error { padding: 2rem; font-family: var(--bodyFont); }
-@keyframes note-enter { from { transform: translateX(2rem); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-@media (prefers-reduced-motion: reduce) { .note-pane { animation: none; } }
+.note-pane.is-collapsed { flex-basis: var(--note-spine-width); }
+.note-pane.is-collapsed .note-pane-heading {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.25rem;
+  padding: 1rem 0;
+  border: 0;
+  background: var(--light);
+}
+.note-pane.is-collapsed .note-pane-title { display: none; }
+.note-pane.is-collapsed .note-pane-close { order: -1; }
+.note-pane.is-collapsed .note-pane-restore { display: block; flex: 1; width: 100%; }
+.note-pane.is-collapsed:hover .note-pane-heading { background: var(--highlight); }
+.note-pane-error .note-pane-content { font-family: var(--bodyFont); }
+
+@keyframes note-enter { from { transform: translateX(100%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .note-pane { animation: none; transition: none; } }
 @media all and ($mobile) {
-  .note-pane { flex-basis: calc(100vw - 2rem); }
-  .note-pane.is-collapsed { flex-basis: 2rem; }
+  #note-stack { --note-pane-width: calc(100vw - 2rem); --note-spine-width: 2rem; }
   .note-pane-content { padding: 1.5rem 1.25rem 4rem; }
   .note-pane-content > h1 { font-size: 1.6rem; }
 }
