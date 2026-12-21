@@ -75,3 +75,7 @@ A way to build one:
 
 - [Azure Static Web Apps](https://azure.microsoft.com/en-us/products/app-service/static/)
     - [Building Applications with Astro Build & Azure Static Web Apps CLI](https://dev.to/azure/building-applications-with-astro-build-azure-static-web-apps-cli-a20)
+
+## AI and computer use
+
+[OpenSkydive](https://openskydive.ai) — An open research project for real-time, local computer control, with model comparisons and benchmarks.
