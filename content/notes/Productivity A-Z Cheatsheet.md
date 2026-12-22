@@ -259,7 +259,7 @@ The empty space created where I am no longer chasing distractions helped me lear
 
 **‍**There are days when you simply do not feel like yourself. Tired, overwhelmed, bored — there plenty of states you can go through.
 
-My approach might sound silly, but I find it unusually effective — I go and take care of the [mundane.](http://mundane.so/) I wash the dishes, clean my plates, rearrange the furniture, write some thoughts in my micro-journal, clear up the clutter on my desk, fill my water bottle, take some vitamins, clear up my browser history, write up something in Evernote, sort it out, put my phone on airplane mode, go out for a jog. *When you can’t get out of your mind, get into your body. Go out and move.*
+My approach might sound silly, but I find it unusually effective — I go and take care of the mundane. I wash the dishes, clean my plates, rearrange the furniture, write some thoughts in my micro-journal, clear up the clutter on my desk, fill my water bottle, take some vitamins, clear up my browser history, write up something in Evernote, sort it out, put my phone on airplane mode, go out for a jog. *When you can’t get out of your mind, get into your body. Go out and move.*
 
 *‍*Going through the daily motions helps my thinking process. I can then look around and see a clean house, paid bills, good food, and normal life. Most people don’t have that. The physical reality keeps the reality of my mind on point. It’s about what is real versus what I am imagining.
 

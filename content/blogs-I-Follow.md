@@ -179,11 +179,11 @@ learning how to draw
 
 1. **bio:** flashy. but looks nice. not sure if they are still updating it. really enjoyed the UI design.
 
-### **[christine.website](https://christine.website/blog)**
+### **[christine.website](https://xeiaso.net/blog)**
 
 1. **bio:** I first thought this person is a female. Programmer. I remember reading some article about **[TULPAS](https://en.wikipedia.org/wiki/Tulpa)**.
     1. ***Relevant articles***
-        1. [What It's Like to Be Me](https://christine.website/blog/what-its-like-to-be-me-2018-06-14) *(this is how I found him); first introducing Tulpas.*[When The Zen](https://christine.website/blog/when-then-zen-2019-01-20)**[One Day](https://christine.website/blog/one-day-2018-11-01)**[My Experience Cursing Out God](https://christine.website/blog/cursing-out-god-2018-11-21)**[How does into meditation](https://christine.website/blog/how-does-into-meditation-2017-12-10)**[Practical Kasmakfa](https://christine.website/blog/practical-kasmakfa-2019-04-21)**: Do not blindly believe the views others hold just because others hold them without questioning why.Try lots of things (even if you might be against them at first) and see what [works.Do](http://works.Do) more of what works Help others when it makes sense to.Love the life you are given, even when you hate it.
+        1. [What It's Like to Be Me](https://xeiaso.net/blog/what-its-like-to-be-me-2018-06-14) *(this is how I found him); first introducing Tulpas.*[When The Zen](https://xeiaso.net/blog/when-then-zen-2019-01-20)**[One Day](https://xeiaso.net/blog/one-day-2018-11-01)**[My Experience Cursing Out God](https://xeiaso.net/blog/cursing-out-god-2018-11-21)**[How does into meditation](https://xeiaso.net/blog/how-does-into-meditation-2017-12-10)**[Practical Kasmakfa](https://xeiaso.net/blog/practical-kasmakfa-2019-04-21)**: Do not blindly believe the views others hold just because others hold them without questioning why.Try lots of things (even if you might be against them at first) and see what works. Do more of what works Help others when it makes sense to.Love the life you are given, even when you hate it.
 - **[robertheaton.com](https://robertheaton.com/)**
     1. **bio:** programmer**.** working as a ****security expert at Stripe.
         1. ***Relevant articles***
@@ -289,7 +289,7 @@ A feature I wrote about [the unsolved “P versus NP” question in mathemati
     - ***Relevant articles***
         - *TBU (To Be Updated)*
 
-**[Slower News](https://robert-dumitriu.squarespace.com/www.slowernews.com)**
+**[Slower News](https://www.slowernews.com)**
 
 - **bio:** *Trends, micro-trends & edge cases. These are, somehow, curated news extracting relevant trends, micro-trends and some edge cases for borderline nerds, that don't want to miss out, nor spend a shit-ton of time distilling trivia. Most articles were on* *[Hacker News](https://news.ycombinator.com/)*
     - ***Relevant articles***

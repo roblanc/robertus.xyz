@@ -45,8 +45,6 @@ website_url: https://robertus.xyz/notes/Notes-on-speed
 
     It allows you to generate a tentative initial plan. Although it is appropriate for the moment, you will have to change it later. But it gives you an opportunity to put the preliminary plan into action. When you plan, activities are less rough. There is less thrashing around. Smooth. When things are smooth, you can go faster. Have you ever been on smooth water?
 
-    [Slow%20is%20Smooth%20and%20Smooth%20is%20Fast%20by%20Michael%20Fishe%20a0c5b59dd95941f0a95433a9dad57e57/0-ohTQkOZgPXLKXwl](Slow%20is%20Smooth%20and%20Smooth%20is%20Fast%20by%20Michael%20Fishe%20a0c5b59dd95941f0a95433a9dad57e57/0-ohTQkOZgPXLKXwl)
-
     “I will not rush because my movements are strategic” Photo by [JESHOOTS.COM](https://unsplash.com/@jeshoots?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=medium&utm_medium=referral)
 
     By moving slowly and smoothly into battle (project), without rushing, with a proper amount of urgency, that preliminary plan, the tactical plan, can begin to mature into a strategic plan. Those smaller tactical wins can build to a strategic victory, however, if you do not move with urgency — not frantic, not chaos — with purpose, you will not survive. You have to approach the problem with the right speed.
@@ -58,8 +56,6 @@ website_url: https://robertus.xyz/notes/Notes-on-speed
     Consider a task you need to accomplish. It is a complex task, but you want to get through it quickly. So you rush. You try to force the completion. You try to slam through and get the work done as quickly as possible. What happens to the quality of your work when you do that? It suffers and you fail.
 
     If you are learning a new language or learning a new task, do you try to do it as quickly as you can? Or should you try to take your time, to understand it and to discover the nuances so that you become good and accomplish that particular task?
-
-    [Slow%20is%20Smooth%20and%20Smooth%20is%20Fast%20by%20Michael%20Fishe%20a0c5b59dd95941f0a95433a9dad57e57/06zlVOiqRG_dewDFp](Slow%20is%20Smooth%20and%20Smooth%20is%20Fast%20by%20Michael%20Fishe%20a0c5b59dd95941f0a95433a9dad57e57/06zlVOiqRG_dewDFp)
 
     “smooth water is nice” Photo by [Gabin Le Roy](https://unsplash.com/@lrgabino?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=medium&utm_medium=referral)
 
@@ -74,8 +70,6 @@ website_url: https://robertus.xyz/notes/Notes-on-speed
     You do not want to move *too* quickly because you do not need to duplicate your efforts. You do not have the time to do it right the first time, why would you have time to do it a second time? Take the time to plan appropriately. You need to go slower. You need to make it smooth.
 
     That means you have to properly plan. You have to properly resource. You have to have realistic expectations as to what you will accomplish within the time frame allotted.
-
-    [Slow%20is%20Smooth%20and%20Smooth%20is%20Fast%20by%20Michael%20Fishe%20a0c5b59dd95941f0a95433a9dad57e57/02TAhCb_h-HRKeZi8](Slow%20is%20Smooth%20and%20Smooth%20is%20Fast%20by%20Michael%20Fishe%20a0c5b59dd95941f0a95433a9dad57e57/02TAhCb_h-HRKeZi8)
 
     “I have my eye on your progress” Photo by [Omar Lopez](https://unsplash.com/@omarlopez1?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com/?utm_source=medium&utm_medium=referral)
 

@@ -81,7 +81,7 @@ But I am then running into a different problem where I have to deal with way mor
 
 It is easier for me to choose some particular objects I want to have on my desk versus the unlimited potential of a fresh browser.
 
-There’s also balance to be found. There’s a threshold. I could not find a way to work properly by having tons of stuff on my [desk.](http://desk.it/)
+There’s also balance to be found. There’s a threshold. I could not find a way to work properly by having tons of stuff on my desk.
 
 So what I’ve been doing is using environmental design to supplement and construct some support pillars that can make my everyday tasks more enjoyable and also decrease the friction & the possibility to forget.
 

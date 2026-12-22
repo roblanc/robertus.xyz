@@ -1,7 +1,6 @@
 ---
 title: "Supernormal Stimuli: Are we amusing ourselves to death?"
 date: 2025-02-16
-description: this is the template description
 tags:
   - blog
 ---

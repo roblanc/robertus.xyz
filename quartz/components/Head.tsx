@@ -1,5 +1,5 @@
 import { i18n } from "../i18n"
-import { FullSlug, joinSegments, pathToRoot } from "../util/path"
+import { FullSlug, joinSegments, pathToRoot, simplifySlug } from "../util/path"
 import { CSSResourceToStyleElement, JSResourceToScriptElement } from "../util/resources"
 import { googleFontHref } from "../util/theme"
 import { QuartzComponent, QuartzComponentConstructor, QuartzComponentProps } from "./types"
@@ -73,8 +73,19 @@ export default (() => {
     const fileName = slug?.replaceAll("/", "-")
 
     // Get file description (priority: frontmatter > fileData > default)
+    const pageSlug = fileData.slug!
+    const listingDescription =
+      pageSlug === "tags/index"
+        ? `All tags on ${cfg.baseUrl}`
+        : pageSlug.startsWith("tags/")
+          ? `Notes tagged ${pageSlug.slice("tags/".length)} on ${cfg.baseUrl}`
+          : pageSlug.endsWith("/index")
+            ? `Notes filed under ${pageSlug.slice(0, -"/index".length)} on ${cfg.baseUrl}`
+            : undefined
     const fdDescription =
-      fileData.description?.trim() ?? i18n(cfg.locale).propertyDefaults.description
+      fileData.description?.trim() ||
+      listingDescription ||
+      i18n(cfg.locale).propertyDefaults.description
     const titleSuffix = cfg.pageTitleSuffix ?? ""
     const title =
       (fileData.frontmatter?.title ?? i18n(cfg.locale).propertyDefaults.title) + titleSuffix
@@ -150,9 +161,24 @@ export default (() => {
       ogImagePath = `https://${cfg.baseUrl}/static/${frontmatterImgUrl}`
     }
 
-    // Url of current page
+    const ogImageIsDefault = ogImagePath === ogImageDefaultPath
+
+    // Url of current page. Netlify redirects every path to lowercase, so point at that form directly
+    const pagePath = simplifySlug(fileData.slug!)
     const socialUrl =
-      fileData.slug === "404" ? url.toString() : joinSegments(url.toString(), fileData.slug!)
+      fileData.slug === "404" || pagePath === "/"
+        ? url.toString()
+        : new URL(
+            pagePath.toLowerCase().split("/").map(encodeURIComponent).join("/"),
+            url,
+          ).toString()
+
+    // A note can name another page as its original through website_url (e.g. duplicate essays)
+    const websiteUrl = fileData.frontmatter?.website_url
+    const canonicalUrl =
+      typeof websiteUrl === "string" && websiteUrl.startsWith(url.toString())
+        ? new URL(websiteUrl.toLowerCase()).toString()
+        : socialUrl
 
     return (
       <head>
@@ -168,20 +194,26 @@ export default (() => {
         <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossOrigin={"anonymous"} />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         {/* OG/Twitter meta tags */}
-        <meta name="og:site_name" content={cfg.pageTitle}></meta>
+        <meta property="og:site_name" content={cfg.pageTitle}></meta>
         <meta property="og:title" content={title} />
         <meta property="og:type" content="website" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
         <meta property="og:description" content={description} />
-        <meta property="og:image:type" content={`image/${extension}`} />
+        <meta
+          property="og:image:type"
+          content={ogImageIsDefault ? "image/png" : `image/${extension}`}
+        />
         <meta property="og:image:alt" content={description} />
         {/* Dont set width and height if unknown (when using custom frontmatter image) */}
         {!frontmatterImgUrl && (
           <>
             <meta property="og:image:width" content={fullOptions.width.toString()} />
-            <meta property="og:image:height" content={fullOptions.height.toString()} />
+            <meta
+              property="og:image:height"
+              content={ogImageIsDefault ? "675" : fullOptions.height.toString()}
+            />
           </>
         )}
         <meta property="og:image:url" content={ogImagePath} />
@@ -194,6 +226,8 @@ export default (() => {
             <meta property="twitter:url" content={socialUrl}></meta>
           </>
         )}
+        {cfg.baseUrl && fileData.slug !== "404" && <link rel="canonical" href={canonicalUrl} />}
+        {fileData.slug === "404" && <meta name="robots" content="noindex" />}
         <link rel="icon" href={iconPath} />
         <meta name="description" content={description} />
         <meta name="generator" content="Quartz" />

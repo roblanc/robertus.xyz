@@ -5,7 +5,7 @@ Philosophy YouTube + website. Each task: implement change → build verify → c
 
 ## Queue
 
-- [ ] Audit the site for any broken links or missing meta tags — fix all found issues and commit
+- [x] Audit the site for any broken links or missing meta tags — fix all found issues and commit
 - [ ] Add an RSS feed for the blog/essay section if not present
 - [ ] Improve mobile responsiveness: check all pages at 375px width, fix overflow or layout issues
 - [ ] Add structured data (JSON-LD schema) for VideoObject to any YouTube-linked content pages

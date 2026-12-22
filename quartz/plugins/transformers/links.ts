@@ -32,6 +32,12 @@ const defaultOptions: Options = {
   externalLinkIcon: true,
 }
 
+// is-absolute-url v5 only accepts http(s) by default, which would rewrite mailto: as a relative path
+const isAbsolute = (url: string) => isAbsoluteUrl(url, { httpOnly: false })
+
+// Links into desktop apps (craftdocs://, day://, omnivore://) lead nowhere on the web
+const isWebLink = (url: string) => !isAbsolute(url) || /^(https?|mailto|tel):/i.test(url)
+
 export const CrawlLinks: QuartzTransformerPlugin<Partial<Options>> = (userOpts) => {
   const opts = { ...defaultOptions, ...userOpts }
   return {
@@ -43,9 +49,23 @@ export const CrawlLinks: QuartzTransformerPlugin<Partial<Options>> = (userOpts) 
             const curSlug = simplifySlug(file.data.slug!)
             const outgoing: Set<SimpleSlug> = new Set()
 
+            const publishedSlugs = new Set(ctx.allSlugs.map((s) => s.toLowerCase()))
             const transformOptions: TransformOptions = {
               strategy: opts.markdownLinkResolution,
               allSlugs: ctx.allSlugs,
+            }
+
+            const isPublished = (slug: string) => {
+              const target = slug.toLowerCase()
+              return (
+                target === "index" ||
+                target.startsWith("tags/") ||
+                target.startsWith("static/") ||
+                publishedSlugs.has(target) ||
+                publishedSlugs.has(target + "/index") ||
+                (target.endsWith("/index") &&
+                  [...publishedSlugs].some((s) => s.startsWith(target.slice(0, -5))))
+              )
             }
 
             visit(tree, "element", (node, _index, _parent) => {
@@ -56,8 +76,13 @@ export const CrawlLinks: QuartzTransformerPlugin<Partial<Options>> = (userOpts) 
                 typeof node.properties.href === "string"
               ) {
                 let dest = node.properties.href as RelativeURL
+                if (!isWebLink(dest)) {
+                  node.tagName = "span"
+                  node.properties = {}
+                  return
+                }
                 const classes = (node.properties.className ?? []) as string[]
-                const isExternal = isAbsoluteUrl(dest)
+                const isExternal = isAbsolute(dest)
                 classes.push(isExternal ? "external" : "internal")
 
                 if (isExternal && opts.externalLinkIcon) {
@@ -99,7 +124,7 @@ export const CrawlLinks: QuartzTransformerPlugin<Partial<Options>> = (userOpts) 
                 }
 
                 // don't process external links or intra-document anchors
-                const isInternal = !(isAbsoluteUrl(dest) || dest.startsWith("#"))
+                const isInternal = !(isAbsolute(dest) || dest.startsWith("#"))
                 if (isInternal) {
                   dest = node.properties.href = transformLink(
                     file.data.slug!,
@@ -118,6 +143,20 @@ export const CrawlLinks: QuartzTransformerPlugin<Partial<Options>> = (userOpts) 
 
                   // need to decodeURIComponent here as WHATWG URL percent-encodes everything
                   const full = decodeURIComponent(stripSlashes(destCanonical, true)) as FullSlug
+                  // notes that are not on the site are shown as plain text, not as a dead link
+                  if (!isPublished(full)) {
+                    if (
+                      opts.prettyLinks &&
+                      node.children.length === 1 &&
+                      node.children[0].type === "text"
+                    ) {
+                      node.children[0].value = path.basename(node.children[0].value)
+                    }
+                    node.tagName = "span"
+                    node.properties = {}
+                    return
+                  }
+
                   const simple = simplifySlug(full)
                   outgoing.add(simple)
                   node.properties["data-slug"] = full
@@ -145,7 +184,7 @@ export const CrawlLinks: QuartzTransformerPlugin<Partial<Options>> = (userOpts) 
                   node.properties.loading = "lazy"
                 }
 
-                if (!isAbsoluteUrl(node.properties.src)) {
+                if (!isAbsolute(node.properties.src)) {
                   let dest = node.properties.src as RelativeURL
                   dest = node.properties.src = transformLink(
                     file.data.slug!,
@@ -153,6 +192,15 @@ export const CrawlLinks: QuartzTransformerPlugin<Partial<Options>> = (userOpts) 
                     transformOptions,
                   )
                   node.properties.src = dest
+
+                  const url = new URL(dest, "https://base.com/" + stripSlashes(curSlug, true))
+                  const full = decodeURIComponent(stripSlashes(url.pathname, true))
+                  if (!isPublished(full)) {
+                    console.warn(`Missing file in ${file.data.slug}: ${full}`)
+                    node.tagName = "span"
+                    node.properties = {}
+                    node.children = []
+                  }
                 }
               }
             })

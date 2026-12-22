@@ -38,7 +38,7 @@ export const Description: QuartzTransformerPlugin<Partial<Options>> = (userOpts)
             }
 
             const desc = frontMatterDescription ?? text
-            const sentences = desc.replace(/\s+/g, " ").split(/\.\s/)
+            const sentences = desc.replace(/\s+/g, " ").trim().split(/\.\s/)
             const finalDesc: string[] = []
             const len = opts.descriptionLength
             let sentenceIdx = 0
