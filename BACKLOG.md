@@ -1,7 +1,7 @@
 # robertus.xyz — Agent Backlog
 
 ## Loop Protocol
-Philosophy YouTube + website. Each task: implement change → build verify → commit to main → push → mark [x].
+Philosophy YouTube + website. Each task: implement change → build verify → commit to v5 → push → mark [x].
 
 ## Queue
 
@@ -12,5 +12,5 @@ Philosophy YouTube + website. Each task: implement change → build verify → c
 - [ ] Set up a `content/queue/` folder structure with a template for new essays/videos — document it in README
 
 ## Notes
-- Git: commit and push directly to main, no feature branches
+- Git: commit and push directly to v5 (the branch Netlify deploys), no feature branches
 - After each change, verify the build passes before marking [x]
