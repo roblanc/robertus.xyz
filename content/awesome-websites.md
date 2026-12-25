@@ -78,4 +78,26 @@ A way to build one:
 
 ## AI and computer use
 
-[OpenSkydive](https://openskydive.ai) — An open research project for real-time, local computer control, with model comparisons and benchmarks.
+[OpenSkydive](https://openskydive.ai) — An open research project for real-time, local computer control, with model comparisons and benchmarks. [Ecosystem directory](https://openskydive.ai/ecosystem/) — Compare open models, desktop apps, and computer-use projects.
+
+
+## Web design inspiration
+
+- [Dead Simple Sites](https://deadsimplesites.com/) — A gallery of minimal website design.
+- [Three.js](https://threejs.org/) — A JavaScript library and examples for interactive 3D on the web.
+
+## Creative websites and portfolios
+
+- [BryantCodes](https://bryantcodes.art/)
+- [Impero](https://www.weareimpero.com/)
+- [Dustin Brett — daedalOS](https://dustinbrett.com/)
+- [They Call Me Giulio](https://www.theycallmegiulio.com/)
+- [Ryo Irago](https://ryo-irago.com/)
+- [Hamish Williams](https://hamishw.com/)
+- [Joshua's World](https://www.joshuas.world/)
+- [Bonhomme](https://bonhomme.lol/)
+- [Patrick David](https://bepatrickdavid.com/)
+- [Jesse's Ramen](https://www.jesse-zhou.com/)
+- [Robin Payot](https://robinpayot.com/)
+- [Danny Garcia](https://danny-garcia.com/)
+- [Unusual LA](https://unusual.la/)
