@@ -94,6 +94,10 @@ A way to build one:
     <img src="media/awesome-previews/dead-simple-sites.webp" alt="Minimal black typography spelling Dead Simple Sites on a white field." width="720" height="405" loading="lazy" decoding="async">
     <span class="awesome-site-caption"><strong>Dead Simple Sites</strong><small>deadsimplesites.com</small><span class="awesome-site-description">A gallery of minimal website design.</span></span>
   </a>
+  <a class="awesome-site-card" href="https://www.cuedesign.space/">
+    <img src="media/awesome-previews/cue-design.webp" alt="Cue interface with the headline Awwwards-tier UI components and a component browser." width="720" height="405" loading="lazy" decoding="async">
+    <span class="awesome-site-caption"><strong>Cue Design</strong><small>cuedesign.space</small><span class="awesome-site-description">UI component library with React code and prompts for AI-built web and mobile apps.</span></span>
+  </a>
   <a class="awesome-site-card" href="https://threejs.org/">
     <img src="media/awesome-previews/three-js.webp" alt="Colorful collage of interactive 3D web projects." width="720" height="405" loading="lazy" decoding="async">
     <span class="awesome-site-caption"><strong>Three.js</strong><small>threejs.org</small><span class="awesome-site-description">A JavaScript library and examples for interactive 3D on the web.</span></span>
