@@ -97,3 +97,41 @@ You can also use the [playbooks](https://github.com/wespreadjam/openaeo/tree/mai
 3. Read the report. Nothing in your files changes until you ask Claude to apply the proposed edits.
 
 Run it after every model upgrade. Lines like ALL CAPS emphasis, "keep going, don't be lazy" or a description of your folder layout were workarounds for older models and now mostly add noise. To test a rule, remove it, rerun a few tasks that failed before it existed, and delete it if nothing breaks. Rules that must never bend belong in hooks or permission settings, not in a text file. [Official docs](https://code.claude.com/docs/en/memory#audit-your-instruction-files).
+
+### Animation, motion design & video production
+
+A toolkit of public GitHub projects for taking an idea from storyboard to finished motion graphics, character animation, and video. Start with the tools that fit the job; check each project's license, hardware requirements, and any model or service costs before using it commercially.
+
+**Storyboarding and visual design**
+
+- [Excalidraw](https://github.com/excalidraw/excalidraw): A virtual whiteboard for sketching storyboards, diagrams, and shot sequences.
+- [OpenToonz](https://github.com/opentoonz/opentoonz): Full-featured 2D animation software for drawing, inking, compositing, and traditional animation workflows.
+- [Taste Skill](https://github.com/Leonxlnx/taste-skill): Coding-agent skills for art direction, design references, typography, and browser-based design checks.
+- [Impeccable](https://github.com/pbakaus/impeccable): Design guidance for coding agents, including visual critique, audit, and polish.
+
+**3D scenes and web animation**
+
+- [Blender](https://github.com/blender/blender): Official source mirror of the 3D creation suite for modeling, rigging, animation, lighting, and rendering.
+- [Blender MCP](https://github.com/ahujasid/mcp-for-blender): Community integration that connects a compatible AI agent to Blender; not an official Blender Foundation project.
+- [TRELLIS.2](https://github.com/microsoft/TRELLIS.2): Microsoft's research implementation for generating structured 3D assets from images.
+- [Three.js](https://github.com/mrdoob/three.js): JavaScript library for interactive 3D scenes and animation in the browser.
+- [GSAP](https://github.com/greensock/GSAP): JavaScript animation platform for timelines, transforms, and motion graphics; review its license terms.
+- [Anime.js](https://github.com/juliangarnier/anime): JavaScript animation engine for interface elements, SVGs, and other visual properties.
+- [Motion](https://github.com/motiondivision/motion): Animation library for React and JavaScript, useful for interactive UI and transitions.
+- [Manim (3Blue1Brown)](https://github.com/3b1b/manim): Animation engine for explanatory mathematics and visual storytelling.
+
+**Characters, portraits and local AI workflows**
+
+- [Animated Drawings](https://github.com/facebookresearch/AnimatedDrawings): Meta research code for animating drawn human figures; the repository is archived.
+- [LivePortrait](https://github.com/KlingAIResearch/LivePortrait): Portrait animation research and code for controlling facial motion; use images you have permission to animate.
+- [ComfyUI](https://github.com/Comfy-Org/ComfyUI): Node-based interface for assembling image and video generation workflows around compatible models.
+
+**Video assembly, rendering and voice**
+
+- [OpenMontage](https://github.com/OpenMontageInc/OpenMontage): An agent-oriented video production system spanning scripting, animation, editing, voiceovers, and rendering.
+- [HyperFrames](https://github.com/heygen-com/hyperframes): HTML-based motion design and video editing tools that render compositions to MP4.
+- [Remotion](https://github.com/remotion-dev/remotion): Programmatic video creation with React; check the licensing terms for your organization and use case.
+- [Voicebox](https://github.com/jamiepine/voicebox): AI voice studio for speech generation and voice cloning; clone only voices you have explicit permission to use.
+- [FFmpeg](https://github.com/FFmpeg/FFmpeg): Source mirror of the audio/video toolkit for encoding, editing, converting, and assembling frames into video.
+
+Source: [Kanesy's animation-toolkit roundup](https://x.com/kanesy0x/status/2136553805449662796).
