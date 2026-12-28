@@ -131,6 +131,7 @@ A toolkit of public GitHub projects for taking an idea from storyboard to finish
 - [OpenMontage](https://github.com/OpenMontageInc/OpenMontage): An agent-oriented video production system spanning scripting, animation, editing, voiceovers, and rendering.
 - [HyperFrames](https://github.com/heygen-com/hyperframes): HTML-based motion design and video editing tools that render compositions to MP4.
 - [Remotion](https://github.com/remotion-dev/remotion): Programmatic video creation with React; check the licensing terms for your organization and use case.
+- [raea (Render Anything Engine)](https://github.com/shinyobjectz/raea): Local GPU rendering engine for creating video, motion graphics, 3D scenes, and games with React and TypeScript. Source-available under FSL-1.1-ALv2; competing products are restricted until each version converts to Apache-2.0 after two years.
 - [Voicebox](https://github.com/jamiepine/voicebox): AI voice studio for speech generation and voice cloning; clone only voices you have explicit permission to use.
 - [FFmpeg](https://github.com/FFmpeg/FFmpeg): Source mirror of the audio/video toolkit for encoding, editing, converting, and assembling frames into video.
 
