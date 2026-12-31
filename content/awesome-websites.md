@@ -102,6 +102,10 @@ A way to build one:
     <img src="media/awesome-previews/three-js.webp" alt="Colorful collage of interactive 3D web projects." width="720" height="405" loading="lazy" decoding="async">
     <span class="awesome-site-caption"><strong>Three.js</strong><small>threejs.org</small><span class="awesome-site-description">A JavaScript library and examples for interactive 3D on the web.</span></span>
   </a>
+  <a class="awesome-site-card" href="https://waltz.works/">
+    <img src="media/awesome-previews/waltz-works.webp" alt="Waltz Works wordmark and black capitals spelling A TYPEFACE FOUND ON A BEAM on orange." width="720" height="405" loading="lazy" decoding="async">
+    <span class="awesome-site-caption"><strong>Waltz Works</strong><small>waltz.works</small><span class="awesome-site-description">Interactive specimen for a variable display typeface inspired by steel mill marks.</span></span>
+  </a>
 </div>
 
 ## Creative websites and portfolios
