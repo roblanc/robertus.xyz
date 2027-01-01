@@ -126,6 +126,7 @@ A toolkit of public GitHub projects for taking an idea from storyboard to finish
 - [Animated Drawings](https://github.com/facebookresearch/AnimatedDrawings): Meta research code for animating drawn human figures; the repository is archived.
 - [LivePortrait](https://github.com/KlingAIResearch/LivePortrait): Portrait animation research and code for controlling facial motion; use images you have permission to animate.
 - [ComfyUI](https://github.com/Comfy-Org/ComfyUI): Node-based interface for assembling image and video generation workflows around compatible models.
+- [Wet Pixels](https://github.com/DeadInternetStudios/wet-pixels): An MIT-licensed pixel-art toolkit and AI-agent skill for creating and editing sprites, animation cycles, and sprite sheets. Its experimental Godot integration adds real-time lighting and weather.
 
 **Video assembly, rendering and voice**
 
